@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: 0BSD
 FROM debian:trixie-slim AS typesetter
 RUN apt-get update && apt-get install -y --no-install-recommends \
     python3 python3-pil python3-fitz weasyprint qpdf epubcheck default-jre-headless \

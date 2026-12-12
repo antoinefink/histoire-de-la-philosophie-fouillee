@@ -27,6 +27,15 @@ La [transcription relue](pages.json) consigne 1 242 interventions, y compris les
 
 Pour signaler une correction, indiquer la page imprimée, la vue du fichier source, le passage et la lecture proposée.
 
+## Réutilisation
+
+Vous pouvez copier, modifier et redistribuer les contributions du projet, y compris à des fins commerciales, sans demander d’autorisation ni citer le projet.
+
+- [CC0 1.0](../../LICENSE) s’applique aux droits que le projet détient sur la transcription, les corrections, les données structurées, la documentation et la mise en page des quatre formats.
+- La [licence 0BSD](../../tools/LICENSE) couvre le [Dockerfile](../../Dockerfile), les [outils de fabrication](../../tools/) et le code intégré aux fichiers de lecture.
+
+Le projet ne revendique aucun droit sur le texte d’Alfred Fouillée. En France, le [droit moral de l’auteur](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006278891) demeure. Le fac-similé, les polices et les logiciels tiers conservent leurs propres conditions de réutilisation.
+
 ## Reconstruire les quatre formats
 
 Depuis la racine du dépôt, avec Docker et BuildKit, exécuter la commande suivante.

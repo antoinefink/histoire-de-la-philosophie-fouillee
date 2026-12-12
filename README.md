@@ -6,6 +6,8 @@ Alfred Fouillée · [17ᵉ édition](books/fouillee-1926/) · Paris, Delagrave, 
 
 Cette édition numérique conserve l’orthographe et les notes de l’original tout en harmonisant la typographie. Le texte a été transcrit avec Mistral OCR, puis vérifié page par page à partir du [fac-similé disponible sur Internet Archive](https://archive.org/details/in.ernet.dli.2015.90081).
 
+Édition numérique sous [CC0 1.0](LICENSE) · Code sous [0BSD](tools/LICENSE) · [Réutilisation](books/fouillee-1926/README.md#réutilisation)
+
 <p align="center">
   <a href="books/fouillee-1926/page-de-titre.png?raw=true">
     <img src="books/fouillee-1926/page-de-titre.png" width="600" alt="Page de titre du PDF de l’Histoire de la philosophie d’Alfred Fouillée, 17ᵉ édition, Paris, Librairie Delagrave, 1926">
