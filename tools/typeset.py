@@ -7,7 +7,7 @@ import json, re, unicodedata
 import fitz
 from weasyprint import HTML
 from weasyprint.text.fonts import FontConfiguration
-from common import check, out, print_data
+from common import check, edition_path, print_data
 
 book = json.loads(print_data.read_text(encoding="utf-8"))
 leaves = book["pages"]
@@ -105,9 +105,10 @@ doc.set_page_labels(
         {"startpage": first_arabic, "prefix": "", "style": "D", "firstpagenum": 1},
     ]
 )
-doc.save(out / "histoire.pdf", garbage=4, deflate=True)
+pdf = edition_path("pdf")
+doc.save(pdf, garbage=4, deflate=True)
 doc.close()
-doc = fitz.open(out / "histoire.pdf")
+doc = fitz.open(pdf)
 
 
 def chars(s):

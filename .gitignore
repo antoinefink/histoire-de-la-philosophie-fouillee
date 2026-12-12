@@ -20,7 +20,7 @@ __pycache__/
 
 # Only complete reading copies belong here.
 /edition/*
-!/edition/histoire.epub
-!/edition/histoire.pdf
-!/edition/histoire.html
-!/edition/histoire.txt
+!/edition/Histoire de la philosophie - Alfred Fouillée (1926).epub
+!/edition/Histoire de la philosophie - Alfred Fouillée (1926).pdf
+!/edition/Histoire de la philosophie - Alfred Fouillée (1926).html
+!/edition/Histoire de la philosophie - Alfred Fouillée (1926).txt

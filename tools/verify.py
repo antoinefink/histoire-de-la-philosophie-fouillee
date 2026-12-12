@@ -7,7 +7,7 @@ import re
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
-from common import check, load, out
+from common import check, edition_path, load
 
 cfg = load("structure.json")
 policy = load("quality.json")
@@ -22,7 +22,7 @@ check(
     exceptions == {n: [["note-pairs", *v]] for n, v in policy["note_exceptions"].items()},
     ("new exceptions", exceptions),
 )
-html = (out / "histoire.html").read_text(encoding="utf-8")
+html = edition_path("html").read_text(encoding="utf-8")
 check(f'href="{esc(cfg["source"])}#page={ordered[0]}"' in html, "missing facsimile link")
 web = html.split("<main>", 1)[1].split("</main>", 1)[0]
 tree = ET.fromstring("<root>" + web + "</root>")
@@ -106,7 +106,7 @@ def verify_notes(chapter, web_part):
     )
 
 
-with ZipFile(out / "histoire.epub") as z:
+with ZipFile(edition_path("epub")) as z:
     check(z.testzip() is None, "damaged EPUB")
     sections = list(tree)
     check(len(sections) == len(cfg["parts"]), "web chapters")

@@ -12,7 +12,7 @@ import json
 import re
 
 from PIL import Image
-from common import book, check, load, out, print_data
+from common import book, check, edition_path, load, out, print_data
 
 assets = Path(__file__).parent
 out.mkdir()
@@ -322,7 +322,7 @@ def epub():
     <item id="cover" href="cover.png" properties="cover-image" media-type="image/png"/>
     <item id="device" href="device.png" media-type="image/png"/>{resources}</manifest>
     <spine>{spine}</spine></package>"""
-    with ZipFile(out / "histoire.epub", "w", compression=ZIP_DEFLATED) as z:
+    with ZipFile(edition_path("epub"), "w", compression=ZIP_DEFLATED) as z:
         z.writestr("mimetype", "application/epub+zip", compress_type=ZIP_STORED)
         z.writestr(
             "META-INF/container.xml",
@@ -358,7 +358,7 @@ def reading():
         source=esc(source),
         first=active[0],
     )
-    (out / "histoire.html").write_text(html)
+    edition_path("html").write_text(html)
     plain = []
     for n in active:
         p = pages[n]
@@ -371,7 +371,7 @@ def reading():
             str(cfg["note_marks"].get(str(n), {}).get(str(k), k)) + ". " + s
             for k, s in p["notes"].items()
         )
-    (out / "histoire.txt").write_text(
+    edition_path("txt").write_text(
         re.sub(r"(?m)^#+ |\*+|!\[.*?\]\(.*?\)", "", "\n\n".join(plain)) + "\n"
     )
 

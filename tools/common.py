@@ -15,3 +15,9 @@ def load(name):
 def check(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def edition_path(extension):
+    name = load("structure.json")["filename"]
+    check(name and Path(name).name == name, "Invalid edition filename")
+    return out / f"{name}.{extension}"
