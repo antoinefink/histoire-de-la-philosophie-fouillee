@@ -1,0 +1,26 @@
+# The original scans, OCR workflow and proof copies stay local.
+/.production/
+/scans/
+/work/
+/output/
+/tmp/
+*.zip
+.DS_Store
+__pycache__/
+*.py[cod]
+*.swp
+*~
+
+# Credentials and editor backups
+*mistral-token*
+.env
+.env.*
+*.key
+*.pem
+
+# Only complete reading copies belong here.
+/edition/*
+!/edition/histoire.epub
+!/edition/histoire.pdf
+!/edition/histoire.html
+!/edition/histoire.txt
