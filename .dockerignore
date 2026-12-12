@@ -1,0 +1,17 @@
+# Only the typesetting tools and reviewed source enter the build.
+**
+!tools/
+!tools/*.py
+!tools/*.css
+!tools/reader.html
+!books/
+!books/*/
+!books/*/cover.png
+!books/*/pages.json
+!books/*/structure.json
+!books/*/quality.json
+.production/
+**/*mistral-token*
+**/.env*
+**/*.key
+**/*.pem

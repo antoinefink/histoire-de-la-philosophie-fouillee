@@ -1,0 +1,42 @@
+/* A tall measurement sheet prevents fragmentation inside absolute boxes.
+   The build trims the empty lower area after checking the type area. */
+@page{size:178mm 560mm;margin:14mm 19mm 16mm;background:white}
+body{margin:0;color:black;font-family:"Linux Libertine O","Noto Serif",serif;line-height:1.28}
+article{position:relative;height:223mm;break-after:page}
+header{height:5.7mm;border-bottom:.45pt solid;
+       font:italic 10pt "Linux Libertine O";text-align:center;letter-spacing:.03em}
+header b{position:absolute;right:0;font:normal 11pt "Linux Libertine O"}
+.even b{left:0;right:auto}
+main,footer{position:absolute;left:0;right:0}
+main{top:11.5mm}
+p{text-indent:1.25em;text-align:justify;hyphens:auto;margin:0;orphans:1;widows:1}
+main>p:first-child,h2+p,h3+p{text-indent:0}
+h2,h3{font-weight:normal;text-align:center;line-height:1.22;letter-spacing:.035em;
+      font-size:1.22em;margin:1.1em 0 .75em;bookmark-level:none}
+h2:first-child,h3:first-child{margin-top:.25em}
+h3{font-size:1.08em}
+a{color:inherit;text-decoration:none}
+.call{font-size:.72em;line-height:0;vertical-align:super}
+footer{bottom:0;border-top:.45pt solid;font-size:.81em;line-height:1.17;padding-top:2.1mm}
+footer p{margin:.16em 0 0 1.3em;text-indent:-1.3em}
+footer a{font-weight:bold}
+.suite,small a{font-style:italic;font-weight:normal}
+.title main{top:10mm;letter-spacing:.075em}
+.half main{top:69mm}
+.title p{text-align:center;text-indent:0;font-size:.85em;margin:.55em 0}
+.title p:first-child{font-size:1.93em;letter-spacing:.16em}
+.title h2{margin:.3em 0 1.15em;font-size:2.36em;letter-spacing:.075em}
+.title p:nth-child(5){font-size:1.42em;margin:.6em 0}
+.title p:nth-child(6),.title p:nth-child(7){font-size:.7em}
+.title p:nth-child(8){margin-top:3em;font-size:1.02em}
+.title p:nth-child(12){font-size:1.08em}
+.device{display:block;width:36mm;margin:8mm auto 9mm}
+.catalogue main{line-height:1.12;top:1mm}
+.catalogue h2,.catalogue h3{margin:.55em 0 .3em;font-size:1.09em}
+.catalogue p{text-indent:0;margin:.07em 0;text-align:left}
+.index .columns{line-height:1.14;column-count:2;column-gap:7mm;column-rule:.35pt solid}
+.index h2,.index h3{column-span:all}
+.index p{padding-left:1.25em;text-indent:-1.25em;text-align:left;margin-bottom:.17em}
+.verse{text-indent:0;text-align:left;font-size:.92em;margin:.35em 0 .35em 1.1em}
+.further{margin-top:1em;font-size:.91em;text-indent:0}
+.index .colophon{column-span:all;text-align:center;letter-spacing:.05em;margin:3.5em auto 0;border-top:.45pt solid;padding:1.5em 0 0;text-indent:0}

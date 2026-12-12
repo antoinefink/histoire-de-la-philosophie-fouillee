@@ -1,0 +1,43 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title · $author</title><style>$css
+*{box-sizing:border-box}html{scroll-padding-top:5rem;background:white;color:black}
+::selection{background:black;color:white}
+:focus-visible{outline:2px solid black;outline-offset:.2em}
+body{margin:0;font:1.25rem/1.65 "Iowan Old Style",Palatino,Georgia,serif}
+main{width:min(36em,90%);margin:3rem auto}
+a,summary,button{color:inherit;cursor:pointer;text-underline-offset:.18em}
+a:hover,summary:hover{text-decoration:underline}
+header{display:flex;position:sticky;top:0;z-index:3;gap:1em;align-items:center;padding:1rem 5%;font: .92rem/1.45 system-ui,sans-serif;background:white;border-bottom:1px solid}
+header span{flex:1;text-align:center}header>a{white-space:nowrap}
+details ol{position:absolute;background:white;top:100%;margin:0;left:2%;padding:1rem 1.6rem;border:1px solid;max-height:75vh;overflow:auto;width:min(28rem,96vw);list-style:none}
+li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.4em 0}
+li a{text-decoration:none}li span{flex:0;text-align:right;font-size:.8rem}
+h2{letter-spacing:.025em}
+.chapter{margin-top:4.5em;border-bottom:1px solid;padding-bottom:3.5em}
+.titlepage{margin-top:0}.titlepage h2{font-size:clamp(1.65rem,6vw,2.7rem)}
+.folio:before{content:attr(title);position:absolute;left:max(.45rem,50% - 26rem);font: .76rem system-ui}
+:target:not(:focus-visible){outline:none}
+.notes :target{outline:1px solid;outline-offset:.25em}
+.call:target,.folio:target:before{background:black;color:white}
+.notes aside a{margin-right:.25em}
+@media(max-width:850px){.folio:before,header span{display:none}header{justify-content:space-between}body{font-size:1.12rem}}
+@media print{header{display:none}.chapter{break-before:page}}
+</style><body><header><details><summary>Sommaire</summary>$toc</details><span>$author · $title</span><a id="proof" href="$source$first">Voir le fac-similé</a></header>
+<main>$book</main><script>
+const nav=document.querySelector('details'),proof=document.querySelector('#proof')
+const source=proof.href.replace(/\d+$$/,'')
+nav.addEventListener('click',e=>{if(e.target.closest('a'))nav.open=false})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')nav.open=false})
+const marks=[...document.querySelectorAll('span[id^="p"],section.notes')]
+function follow(){
+  let low=0,high=marks.length
+  while(low<high){
+    const mid=Math.floor((high+low)/2)
+    if(marks[mid].getBoundingClientRect().top<=Math.min(190,innerHeight*.28))low=mid+1
+    else high=mid
+  }
+  const active=marks[Math.max(0,low-1)].id.replace(/\D/g,'')
+  proof.href=source+active
+}
+addEventListener('scroll',follow,{passive:true});addEventListener('resize',follow);follow()
+</script></body></html>
